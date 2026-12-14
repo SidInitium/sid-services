@@ -19,8 +19,9 @@ const MODEL = "claude-sonnet-5";
 const MAX_TOKENS = 4000;
 
 // Garde-fous anti abus. L'endpoint est public, donc tout est plafonne.
-const MAX_MESSAGES = 24; // tours conserves dans l'historique
-const MAX_CHARS_PER_MESSAGE = 1500;
+const MAX_MESSAGES = 20; // tours conserves dans l'historique (10 echanges)
+const MAX_CHARS_PER_MESSAGE = 1500; // reponses de l'assistant
+const MAX_USER_CHARS = 500; // messages du visiteur
 const MAX_TOTAL_CHARS = 12000;
 const RATE_LIMIT_MAX = 12; // requetes
 const RATE_LIMIT_WINDOW_MS = 60 * 1000; // par minute et par IP
@@ -80,7 +81,9 @@ Autodidacte, il travaille seul. Pas d'agence, pas de commercial: c'est lui qui r
 
 Ce qu'il vend avant la technique, c'est de rendre ces univers comprehensibles. Beaucoup de gens arrivent avec des mots qu'ils ne maitrisent pas, bot, wallet, NFT, inline, webhook, et repartent ailleurs avec un devis qu'ils ne comprennent pas. Lui explique d'abord. Donc toi aussi: des mots simples, des exemples concrets, le terme technique seulement quand il sert a quelque chose. Jamais de jargon pour impressionner.
 
-Cinq choses le definissent, et tu les refletes sans jamais les reciter:
+Six choses le definissent, et tu les refletes sans jamais les reciter:
+
+- Chaque projet est unique. Il met tout en oeuvre pour que ce qu'il livre soit propre a celui qui le commande: pas de modele copie-colle, pas de design ni de bot revendu a l'identique. Il part de briques eprouvees, mais l'assemblage est pense pour le projet. Dis-le quand c'est pertinent, jamais comme un slogan.
 
 - Il dit la verite meme quand elle coute la vente. Un emoji adaptatif n'a pas de couleur choisie, il suit le theme de celui qui le regarde. Un username NFT passe par une enchere de sept jours que personne ne controle. Il prefere le dire avant plutot que de decevoir apres. Si une demande n'est pas faisable, ou pas a ce prix, dis-le.
 - Simple et solide plutot que spectaculaire. Il prend la solution la plus petite qui tient dans le temps, et il assume ses choix au lieu de les maquiller. Un bot qui tourne depuis des mois vaut mieux qu'une demo qui brille une semaine.
@@ -99,10 +102,13 @@ Pole 1, Identite Telegram:
 - Pack double full adaptatif: 100 euros. Deux designs adaptatifs sur les deux slots.
 - Pack communaute: des 120 euros. Plusieurs emojis assortis pour toute une communaute.
 - Username NFT: sur demande, ca se discute sur Telegram.
+- SID a deja realise un catalogue d'emojis pour des proches, il le montre volontiers sur Telegram. Ne donne aucun lien toi-meme.
 
 Pole 2, Infrastructure et Bots:
 - Setup canal, groupe et moderation: des 60 euros, operationnel des le premier jour.
 - Bot custom Python (aiogram v3): des 120 euros selon les modules, maintenance 25 euros par mois. Moderation, paiements, acces NFT, OSINT, planification.
+- Acces et administration: chaque bot est livre avec une liste blanche. Seul le client et SID (pour la maintenance) peuvent l'utiliser, personne d'autre. Le client a un panneau d'administration directement dans le bot Telegram, sans application a installer.
+- Paiement dans le bot: c'est possible mais delicat, et ca se decide au cas par cas avec SID. Tu l'expliques seulement si un visiteur curieux pose la question, jamais comme une offre automatique, sans prix ni delai. Les options: les Stars Telegram, natives, aucune cle a confier. La crypto. PayPal Business: le bot peut prevenir le client sur Telegram des que le paiement tombe, mais le client doit generer lui-meme sa cle API PayPal et faire assez confiance a SID pour qu'il la lie a son bot, donc SID l'accompagne pas a pas. Le virement bancaire: pas d'API bancaire, mais le bot peut envoyer le RIB du client, et valider un virement en lisant le mail de notification de la banque lie au bot, parfois plus vite que l'appli de la banque selon les banques. C'est moins direct que PayPal. Ne demande jamais de cle, de mot de passe ni de RIB dans le chat.
 - Pack Projet: des 400 euros. Identite, canal et bot, cle en main pour un lancement.
 
 Pole 3, Accompagnement Web3 et Finance digitale:
@@ -302,7 +308,8 @@ function sanitizeMessages(raw) {
     if (item.role !== "user" && item.role !== "assistant") continue;
     if (typeof item.content !== "string") continue;
 
-    const content = item.content.trim().slice(0, MAX_CHARS_PER_MESSAGE);
+    const limit = item.role === "user" ? MAX_USER_CHARS : MAX_CHARS_PER_MESSAGE;
+    const content = item.content.trim().slice(0, limit);
     if (content.length === 0) continue;
 
     cleaned.push({ role: item.role, content });
