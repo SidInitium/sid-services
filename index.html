@@ -71,6 +71,8 @@
     .sid-msg.note { align-self: stretch; max-width: 100%; background: none; border: 1px solid rgba(224,232,255,0.1); color: rgba(224,232,255,0.82); font-family: 'Share Tech Mono', monospace; font-size: 11px; line-height: 1.6; letter-spacing: 0.3px; text-align: center; }
     #sid-count { display: none; margin-top: 5px; text-align: right; font-family: 'Share Tech Mono', monospace; font-size: 10px; color: rgba(224,232,255,0.82); }
     #sid-count.show { display: block; }
+    #sid-count.over { color: #ff7878; }
+    #sid-input.over, #sid-input.over:focus { border-color: rgba(255,120,120,0.7); }
     .sid-msg.err { align-self: flex-start; background: rgba(255,90,90,0.08); border-left: 2px solid rgba(255,120,120,0.6); color: rgba(255,190,190,0.95); font-size: 13px; }
 
     .sid-dots { align-self: flex-start; font-family: 'Share Tech Mono', monospace; color: var(--purple); font-size: 15px; letter-spacing: 3px; padding: 4px 12px; }
@@ -133,7 +135,7 @@
 
       <div id="sid-foot">
         <form id="sid-form">
-          <textarea id="sid-input" rows="1" maxlength="500" autocomplete="off"></textarea>
+          <textarea id="sid-input" rows="1" autocomplete="off"></textarea>
           <button id="sid-send" type="submit">▶</button>
         </form>
         <div id="sid-count"></div>
@@ -185,9 +187,9 @@
         cta: '→ CONTINUER SUR TELEGRAM',
         privacy: 'Assistant IA. Tes messages sont traites par l\'API Anthropic pour generer la reponse. SID peut relire les echanges sur Telegram. Aucune donnee personnelle n\'est stockee sur le site.',
         err_net: 'Connexion perdue. Reessaie dans un instant, ou passe directement par Telegram.',
-        rules: 'Assistant IA. Une conversation compte 10 échanges, un message 500 caractères maximum. Pour aller plus loin, SID répond sur Telegram.',
-        warn: 'Plus que 2 échanges ici. Pour la suite, SID te répond directement sur Telegram.',
-        end: 'Cette conversation a atteint ses 10 échanges. Pour la suite, SID te répond directement sur Telegram.',
+        rules: 'Assistant IA. Tu as droit à 10 messages par conversation, 500 caractères maximum par message. Pour aller plus loin, SID répond sur Telegram.',
+        warn: 'Plus que 2 messages ici. Pour la suite, SID te répond directement sur Telegram.',
+        end: 'Tu as utilisé tes 10 messages. Pour la suite, SID te répond directement sur Telegram.',
         err_rate: 'Limite de 12 messages par minute atteinte. Reprends dans une minute, ou continue sur Telegram.',
         err_api: 'Le service est momentanement indisponible. Passe par Telegram, SID repond directement.',
         err_long: 'La conversation est trop longue. Recharge la page, ou continue sur Telegram.',
@@ -201,9 +203,9 @@
         cta: '→ CONTINUE ON TELEGRAM',
         privacy: 'AI assistant. Your messages are processed by the Anthropic API to generate the reply. SID can reread conversations on Telegram. No personal data is stored on the site.',
         err_net: 'Connection lost. Try again shortly, or go straight to Telegram.',
-        rules: 'AI assistant. A conversation is 10 exchanges, a message is 500 characters at most. To go further, SID answers on Telegram.',
-        warn: 'Only 2 exchanges left here. After that, SID answers you directly on Telegram.',
-        end: 'This conversation has reached its 10 exchanges. To go further, SID answers you directly on Telegram.',
+        rules: 'AI assistant. You get 10 messages per conversation, 500 characters maximum per message. To go further, SID answers on Telegram.',
+        warn: 'Only 2 messages left here. After that, SID answers you directly on Telegram.',
+        end: 'You have used your 10 messages. To go further, SID answers you directly on Telegram.',
         err_rate: 'Limit of 12 messages per minute reached. Try again in a minute, or continue on Telegram.',
         err_api: 'The service is temporarily unavailable. Go to Telegram, SID answers directly.',
         err_long: 'This conversation got too long. Reload the page, or continue on Telegram.',
@@ -217,9 +219,9 @@
         cta: '→ ПРОДОЛЖИТЬ В TELEGRAM',
         privacy: 'ИИ-ассистент. Твои сообщения обрабатываются через API Anthropic для генерации ответа. SID может перечитать диалог в Telegram. Личные данные на сайте не хранятся.',
         err_net: 'Соединение потеряно. Попробуй ещё раз или напиши напрямую в Telegram.',
-        rules: 'ИИ-ассистент. В одном диалоге 10 обменов, в одном сообщении не больше 500 символов. Дальше SID отвечает в Telegram.',
-        warn: 'Здесь осталось 2 обмена. Дальше SID ответит тебе лично в Telegram.',
-        end: 'Диалог достиг лимита в 10 обменов. Чтобы продолжить, SID ответит тебе лично в Telegram.',
+        rules: 'ИИ-ассистент. В одном диалоге доступно 10 сообщений, не больше 500 символов в каждом. Дальше SID отвечает в Telegram.',
+        warn: 'Здесь осталось 2 сообщения. Дальше SID ответит тебе лично в Telegram.',
+        end: 'Ты использовал все 10 сообщений. Чтобы продолжить, SID ответит тебе лично в Telegram.',
         err_rate: 'Достигнут лимит в 12 сообщений в минуту. Попробуй через минуту или продолжи в Telegram.',
         err_api: 'Сервис временно недоступен. Пиши в Telegram, SID отвечает лично.',
         err_long: 'Разговор стал слишком длинным. Обнови страницу или продолжи в Telegram.',
@@ -243,6 +245,7 @@
     var MAX_EXCHANGES = 10;
     var WARN_AT = 8;
     var COUNT_FROM = 400;
+    var MAX_CHARS = 500;
 
     var history = [];
     var locked = false;
@@ -303,12 +306,18 @@
 
     function updateCount() {
       var len = input.value.length;
+      var over = len > MAX_CHARS;
       if (len >= COUNT_FROM) {
-        countEl.textContent = len + ' / 500';
+        countEl.textContent = len + ' / ' + MAX_CHARS;
         countEl.classList.add('show');
       } else {
         countEl.classList.remove('show');
       }
+      // Au-dessus de la limite le texte est gardé (un collage n'est pas coupé en
+      // silence), mais le compteur et le champ passent en rouge et l'envoi est bloqué.
+      countEl.classList.toggle('over', over);
+      input.classList.toggle('over', over);
+      sendBtn.disabled = busy || locked || over;
     }
 
     function lockChat() {
@@ -376,7 +385,7 @@
       if (busy || locked) return;
 
       var text = input.value.trim();
-      if (!text) return;
+      if (!text || text.length > MAX_CHARS) return;
 
       input.value = '';
       input.style.height = 'auto';
@@ -408,7 +417,7 @@
         // Le tour rate est retire pour ne pas polluer l'historique envoye ensuite.
         if (history.length && history[history.length - 1].role === 'user') history.pop();
         busy = false;
-        sendBtn.disabled = false;
+        updateCount();
       };
 
       fetch('/api/chat', {
@@ -469,7 +478,7 @@
           if (answer.length > 0) {
             history.push({ role: 'assistant', content: answer });
             busy = false;
-            sendBtn.disabled = false;
+            updateCount();
             // Rappel avant la fin, puis fermeture douce au dernier échange.
             var turns = userTurns();
             if (turns >= MAX_EXCHANGES) lockChat();
