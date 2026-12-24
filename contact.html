@@ -228,7 +228,16 @@
     // Pousse la langue vers le shell (widget de chat).
     try { parent.postMessage({ type: 'lang_state', lang: lang }, '*'); } catch (e) {}
   }
-  setLang(sessionStorage.getItem('selected_lang') || 'fr');
+  // Premiere visite : langue du navigateur (fr, en ou ru), sinon anglais.
+  function detectLang() {
+    var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+    for (var i = 0; i < langs.length; i++) {
+      var l = String(langs[i] || '').slice(0, 2).toLowerCase();
+      if (l === 'fr' || l === 'en' || l === 'ru') return l;
+    }
+    return 'en';
+  }
+  setLang(sessionStorage.getItem('selected_lang') || detectLang());
 
   var fadeEls = document.querySelectorAll('.contact-section, .drops-section, footer');
   var fadeObs = new IntersectionObserver(function(entries) {

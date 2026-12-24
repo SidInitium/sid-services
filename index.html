@@ -73,6 +73,10 @@
     #sid-count.show { display: block; }
     #sid-count.over { color: #ff7878; }
     #sid-input.over, #sid-input.over:focus { border-color: rgba(255,120,120,0.7); }
+    #sid-levels { align-self: stretch; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+    #sid-levels button { font-family: 'Share Tech Mono', monospace; font-size: 12px; letter-spacing: 0.3px; padding: 7px 12px; border-radius: 4px; cursor: pointer; background: rgba(0,255,180,0.06); border: 1px solid rgba(0,255,180,0.45); color: var(--green); }
+    #sid-levels.need button { border-color: rgba(255,120,120,0.8); }
+    #sid-levels button:hover, #sid-levels button.on { background: rgba(0,255,180,0.18); }
     .sid-msg.err { align-self: flex-start; background: rgba(255,90,90,0.08); border-left: 2px solid rgba(255,120,120,0.6); color: rgba(255,190,190,0.95); font-size: 13px; }
 
     .sid-dots { align-self: flex-start; font-family: 'Share Tech Mono', monospace; color: var(--purple); font-size: 15px; letter-spacing: 3px; padding: 4px 12px; }
@@ -180,6 +184,8 @@
 
     var T = {
       fr: {
+        lv: ['Débutant', 'Intermédiaire', 'Expérimenté'],
+        need_level: 'Choisis ton niveau ci-dessus avant d\'envoyer ton premier message.',
         launcher: 'PARLER À SID',
         title: '// SID.ASSIST',
         hello: 'Salut. Dis-moi ce que tu cherches, je t\'oriente vers le bon service en deux minutes.',
@@ -196,6 +202,8 @@
         refusal: 'Je prefere ne pas repondre a ca. Reformule, ou parles-en directement a SID sur Telegram.'
       },
       en: {
+        lv: ['Beginner', 'Intermediate', 'Experienced'],
+        need_level: 'Pick your level above before sending your first message.',
         launcher: 'TALK TO SID',
         title: '// SID.ASSIST',
         hello: 'Hey. Tell me what you are looking for, I will point you to the right service in two minutes.',
@@ -212,6 +220,8 @@
         refusal: 'I would rather not answer that. Rephrase it, or ask SID directly on Telegram.'
       },
       ru: {
+        lv: ['Новичок', 'Средний уровень', 'Опытный'],
+        need_level: 'Выбери свой уровень выше, прежде чем отправить первое сообщение.',
         launcher: 'НАПИСАТЬ SID',
         title: '// SID.ASSIST',
         hello: 'Привет. Скажи, что тебе нужно, и я за пару минут направлю тебя к нужной услуге.',
@@ -272,7 +282,13 @@
         var stored = sessionStorage.getItem('selected_lang');
         if (stored === 'en' || stored === 'ru' || stored === 'fr') return stored;
       } catch (e) {}
-      return 'fr';
+      // Premiere visite : meme detection que les sous-pages.
+      var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+      for (var i = 0; i < langs.length; i++) {
+        var l = String(langs[i] || '').slice(0, 2).toLowerCase();
+        if (l === 'fr' || l === 'en' || l === 'ru') return l;
+      }
+      return 'en';
     }
 
     function applyLang(next) {
@@ -290,6 +306,40 @@
       // Les notes de règles (ouverture, rappel, fin) suivent aussi la langue.
       var notes = log.querySelectorAll('[data-note]');
       for (var i = 0; i < notes.length; i++) notes[i].textContent = t[notes[i].getAttribute('data-note')];
+      if (levelsEl) {
+        var bs = levelsEl.querySelectorAll('button');
+        for (var j = 0; j < bs.length; j++) bs[j].textContent = t.lv[j];
+      }
+    }
+
+    // Choix du niveau, propose a chaque ouverture apres un rechargement (rien n'est
+    // persiste). Le niveau est ajoute au premier message envoye a l'API, sans etre
+    // affiche ni compter comme un echange.
+    var LEVEL_TAGS = ['debutant', 'intermediaire', 'experimente'];
+    var level = null;
+    var levelsEl = null;
+    var levelHint = null;
+
+    function addLevels() {
+      levelsEl = document.createElement('div');
+      levelsEl.id = 'sid-levels';
+      for (var i = 0; i < 3; i++) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = T[lang].lv[i];
+        b.setAttribute('data-i', i);
+        b.addEventListener('click', function() {
+          level = LEVEL_TAGS[this.getAttribute('data-i')];
+          levelsEl.classList.remove('need');
+          if (levelHint) { levelHint.remove(); levelHint = null; }
+          var all = levelsEl.querySelectorAll('button');
+          for (var k = 0; k < all.length; k++) all[k].classList.toggle('on', all[k] === this);
+          input.focus();
+        });
+        levelsEl.appendChild(b);
+      }
+      log.appendChild(levelsEl);
+      log.scrollTop = log.scrollHeight;
     }
 
     function addNote(key) {
@@ -352,6 +402,7 @@
       if (!greetingEl) {
         greetingEl = addMsg('bot', T[lang].hello);
         addNote('rules');
+        addLevels();
       }
       setTimeout(function() { input.focus(); }, 60);
     }
@@ -387,11 +438,20 @@
       var text = input.value.trim();
       if (!text || text.length > MAX_CHARS) return;
 
+      var first = history.length === 0;
+      if (first && !level) {
+        if (levelsEl) levelsEl.classList.add('need');
+        if (!levelHint) { levelHint = addMsg('err', T[lang].need_level); levelHint.setAttribute('data-note', 'need_level'); }
+        return;
+      }
+
       input.value = '';
       input.style.height = 'auto';
       updateCount();
       addMsg('me', text);
-      history.push({ role: 'user', content: text });
+      if (levelHint) { levelHint.remove(); levelHint = null; }
+      history.push({ role: 'user', content: (first ? '[niveau: ' + level + '] ' : '') + text });
+      if (first && levelsEl) { levelsEl.remove(); levelsEl = null; }
       send();
     });
 
