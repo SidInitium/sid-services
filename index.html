@@ -185,6 +185,7 @@
     var T = {
       fr: {
         lv: ['Débutant', 'Intermédiaire', 'Expérimenté'],
+        pole: ['', 'Estimation pour le pôle 1, Identité Telegram. Mon projet : ', 'Estimation pour le pôle 2, Infrastructure & Bots. Mon projet : ', 'Estimation pour le pôle 3, Accompagnement Web3. Mon besoin : ', 'Estimation pour le pôle 4, Site web. Mon projet : '],
         need_level: 'Choisis ton niveau ci-dessus avant d\'envoyer ton premier message.',
         launcher: 'PARLER À SID',
         title: '// SID.ASSIST',
@@ -203,6 +204,7 @@
       },
       en: {
         lv: ['Beginner', 'Intermediate', 'Experienced'],
+        pole: ['', 'Estimate for category 1, Telegram Identity. My project: ', 'Estimate for category 2, Infrastructure & Bots. My project: ', 'Estimate for category 3, Web3 support. My need: ', 'Estimate for category 4, Website. My project: '],
         need_level: 'Pick your level above before sending your first message.',
         launcher: 'TALK TO SID',
         title: '// SID.ASSIST',
@@ -221,6 +223,7 @@
       },
       ru: {
         lv: ['Новичок', 'Средний уровень', 'Опытный'],
+        pole: ['', 'Оценка для категории 1, идентичность Telegram. Мой проект: ', 'Оценка для категории 2, инфраструктура и боты. Мой проект: ', 'Оценка для категории 3, сопровождение Web3. Мой запрос: ', 'Оценка для категории 4, веб-сайт. Мой проект: '],
         need_level: 'Выбери свой уровень выше, прежде чем отправить первое сообщение.',
         launcher: 'НАПИСАТЬ SID',
         title: '// SID.ASSIST',
@@ -558,6 +561,18 @@
     // chargement, et les pages la poussent ici quand le visiteur en change.
     window.addEventListener('message', function(e) {
       if (e.data && e.data.type === 'lang_state') applyLang(e.data.lang);
+      // Bouton "estimer avec l'IA" de services.html : ouvre le chat et
+      // pre-remplit le pole. Le visiteur complete et envoie lui-meme.
+      if (e.data && e.data.type === 'chat_open') {
+        openPanel();
+        var n = Number(e.data.pole);
+        var pre = T[lang].pole && T[lang].pole[n];
+        if (pre && !locked && !input.value.trim()) {
+          input.value = pre;
+          input.dispatchEvent(new Event('input'));
+          setTimeout(function() { input.focus(); input.setSelectionRange(pre.length, pre.length); }, 80);
+        }
+      }
     });
     frame.addEventListener('load', function() { applyLang(readLang()); });
 
