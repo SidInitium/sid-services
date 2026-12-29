@@ -18,34 +18,34 @@
     .wrap { position: relative; z-index: 1; }
     .lang-bar { display: flex; flex-direction: column; align-items: flex-end; gap: 0.4rem; padding: 1rem 2.5rem; position: fixed; top: 0; right: 0; z-index: 200; }
     .lang-btns { display: flex; gap: 0.5rem; }
-    .lang-btn { font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 2px; padding: 4px 12px; border: 1px solid rgba(0,255,180,0.15); background: rgba(5,8,16,0.92); color: var(--muted); cursor: pointer; transition: all 0.2s; }
+    .lang-btn { font-family: 'Share Tech Mono', monospace; font-size: 13px; letter-spacing: 2px; padding: 4px 12px; border: 1px solid rgba(0,255,180,0.15); background: rgba(5,8,16,0.92); color: var(--muted); cursor: pointer; transition: all 0.2s; }
     .lang-btn:hover, .lang-btn.active { border-color: var(--green); color: var(--green); }
-    .back-btn { position: fixed; top: 1rem; left: 2.5rem; z-index: 200; font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 2px; padding: 4px 12px; border: 1px solid rgba(0,255,180,0.15); background: rgba(5,8,16,0.92); color: var(--muted); cursor: pointer; transition: all 0.2s; text-decoration: none; backdrop-filter: blur(4px); }
+    .back-btn { position: fixed; top: 1rem; left: 2.5rem; z-index: 200; font-family: 'Share Tech Mono', monospace; font-size: 13px; letter-spacing: 2px; padding: 4px 12px; border: 1px solid rgba(0,255,180,0.15); background: rgba(5,8,16,0.92); color: var(--muted); cursor: pointer; transition: all 0.2s; text-decoration: none; backdrop-filter: blur(4px); }
     .back-btn:hover { border-color: var(--green); color: var(--green); }
     .hl { color: var(--green); }
-    .sec-label { font-family: 'Share Tech Mono', monospace; font-size: 11px; color: var(--purple); letter-spacing: 4px; margin-bottom: 2.5rem; }
+    .sec-label { font-family: 'Share Tech Mono', monospace; font-size: 13px; color: var(--purple); letter-spacing: 4px; margin-bottom: 2.5rem; }
     .services-section { padding: 7rem 2.5rem 5rem; }
     .services-grid { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--border); margin-top: 2.5rem; }
     .service-card { padding: 2rem; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
     .service-card:nth-child(2n) { border-right: none; }
     .service-card:nth-last-child(-n+2) { border-bottom: none; }
-    .service-title { font-family: 'Share Tech Mono', monospace; color: var(--green); font-size: 0.82rem; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 1rem; }
-    .service-intro { font-size: 0.82rem; color: var(--muted); line-height: 1.6; margin-bottom: 1.2rem; }
+    .service-title { font-family: 'Share Tech Mono', monospace; color: var(--green); font-size: 0.92rem; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 1rem; }
+    .service-intro { font-size: 0.92rem; color: var(--muted); line-height: 1.6; margin-bottom: 1.2rem; }
     .service-tier { padding: 0.7rem 0; border-bottom: 1px solid var(--border); }
     .service-tier:last-of-type { border-bottom: none; }
     .tier-label { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.25rem; }
-    .tier-name { font-family: 'Share Tech Mono', monospace; color: rgba(224,232,255,0.95); font-size: 0.76rem; }
-    .tier-price { font-family: 'Share Tech Mono', monospace; color: var(--green); font-size: 0.8rem; white-space: nowrap; margin-left: 1rem; }
-    .tier-desc { font-size: 0.76rem; color: var(--muted); line-height: 1.5; }
-    .ask-ai { display: inline-block; margin-top: 1.2rem; padding: 0.55rem 0.9rem; font-family: 'Share Tech Mono', monospace; font-size: 0.72rem; letter-spacing: 0.06em; color: var(--green); background: rgba(0,255,180,0.04); border: 1px solid rgba(0,255,180,0.3); cursor: pointer; transition: border-color .2s, box-shadow .2s; }
+    .tier-name { font-family: 'Share Tech Mono', monospace; color: rgba(224,232,255,0.95); font-size: 0.88rem; }
+    .tier-price { font-family: 'Share Tech Mono', monospace; color: var(--green); font-size: 0.9rem; white-space: nowrap; margin-left: 1rem; }
+    .tier-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.5; }
+    .ask-ai { display: inline-block; margin-top: 1.2rem; padding: 0.55rem 0.9rem; font-family: 'Share Tech Mono', monospace; font-size: 0.85rem; letter-spacing: 0.06em; color: var(--green); background: rgba(0,255,180,0.04); border: 1px solid rgba(0,255,180,0.3); cursor: pointer; transition: border-color .2s, box-shadow .2s; }
     .ask-ai:hover, .ask-ai:focus-visible { border-color: rgba(0,255,180,0.6); box-shadow: 0 0 14px rgba(0,255,180,0.12); outline: none; }
-    .service-note { font-size: 0.7rem; color: rgba(224,232,255,0.68); margin-top: 1rem; font-style: italic; }
+    .service-note { font-size: 0.85rem; color: rgba(224,232,255,0.68); margin-top: 1rem; font-style: italic; }
     .payments { padding: clamp(3rem, 6vw, 4.5rem) clamp(1.5rem, 5vw, 3rem); border-top: 1px solid var(--border); display: flex; justify-content: center; }
     .payments-box { max-width: 760px; width: 100%; text-align: center; padding: 2.2rem 2.5rem; border: 1px solid rgba(0,255,180,0.28); background: rgba(0,255,180,0.03); box-shadow: 0 0 24px rgba(0,255,180,0.06); clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%); }
-    .payments-tag { font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 4px; color: var(--purple); margin-bottom: 1.1rem; }
-    .payments-text { font-family: 'Share Tech Mono', monospace; font-size: clamp(13px, 1.7vw, 16px); letter-spacing: 1px; line-height: 1.8; color: var(--green); }
+    .payments-tag { font-family: 'Share Tech Mono', monospace; font-size: 13px; letter-spacing: 4px; color: var(--purple); margin-bottom: 1.1rem; }
+    .payments-text { font-family: 'Share Tech Mono', monospace; font-size: clamp(15px, 1.7vw, 18px); letter-spacing: 1px; line-height: 1.8; color: var(--green); }
     footer { padding: 2rem 3rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
-    .foot-mono { font-family: 'Share Tech Mono', monospace; font-size: 11px; color: rgba(224,232,255,0.88); letter-spacing: 2px; }
+    .foot-mono { font-family: 'Share Tech Mono', monospace; font-size: 13px; color: rgba(224,232,255,0.88); letter-spacing: 2px; }
     .foot-mono em { color: var(--green); font-style: normal; }
     .foot-disclaimer { width: 100%; opacity: 0.6; }
     .foot-drops { width: 100%; color: var(--purple); text-decoration: none; opacity: 0.85; display: inline-flex; align-items: center; gap: 8px; transition: opacity 0.2s, text-shadow 0.2s; }
@@ -63,24 +63,24 @@
     .quote-inner { max-width: 820px; text-align: center; position: relative; }
     .quote-mark { font-family: 'Share Tech Mono', monospace; font-size: 80px; color: var(--purple); opacity: 0.2; line-height: 0.4; display: block; margin-bottom: 2rem; }
     .quote-text { font-size: clamp(22px, 3.2vw, 34px); font-weight: 700; color: #fff; line-height: 1.5; }
-    .quote-warning { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 2rem; padding: 6px 16px; border: 1px solid rgba(255,180,0,0.35); background: rgba(255,180,0,0.04); font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 2px; color: rgba(255,180,0,0.7); }
+    .quote-warning { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 2rem; padding: 6px 16px; border: 1px solid rgba(255,180,0,0.35); background: rgba(255,180,0,0.04); font-family: 'Share Tech Mono', monospace; font-size: 13px; letter-spacing: 2px; color: rgba(255,180,0,0.7); }
     .faq-section { padding: 5rem 3rem; border-top: 1px solid var(--border); }
     .faq-inner { max-width: 820px; margin: 0 auto; }
     .faq-list { margin-top: 2rem; }
     .faq-item { padding: 1.25rem 0; border-bottom: 1px solid var(--border); }
     .faq-item:first-child { border-top: 1px solid var(--border); }
-    .faq-q { font-family: 'Share Tech Mono', monospace; font-size: 12px; color: var(--green); letter-spacing: 1px; margin-bottom: 0.5rem; }
+    .faq-q { font-family: 'Share Tech Mono', monospace; font-size: 14px; color: var(--green); letter-spacing: 1px; margin-bottom: 0.5rem; }
     .faq-q::before { content: '> '; opacity: 0.45; }
     .faq-a { font-size: 14px; color: var(--muted); line-height: 1.6; padding-left: 1rem; }
     @media (max-width: 768px) { .faq-section { padding: 4rem 1.5rem; } }
     #music-wrap { display: flex; align-items: center; gap: 6px; justify-content: flex-end; }
-    #music-label { font-family: 'Share Tech Mono', monospace; font-size: 11px; color: rgba(0,255,180,0.45); letter-spacing: 0.1em; user-select: none; }
+    #music-label { font-family: 'Share Tech Mono', monospace; font-size: 13px; color: rgba(0,255,180,0.45); letter-spacing: 0.1em; user-select: none; }
     #music-toggle { background: rgba(5,8,16,0.75); border: 1px solid rgba(0,255,180,0.25); color: rgba(0,255,180,0.55); font-size: 18px; width: 44px; height: 29px; border-radius: 4px; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; transition: border-color 0.2s, color 0.2s, box-shadow 0.2s; line-height: 1; }
     #music-toggle:hover { border-color: rgba(0,255,180,0.6); color: #00FFB4; box-shadow: 0 0 8px rgba(0,255,180,0.2); }
     #music-toggle.playing { border-color: rgba(0,255,180,0.5); color: #00FFB4; box-shadow: 0 0 10px rgba(0,255,180,0.15); animation: none; }
     @keyframes music-pulse { 0%, 100% { border-color: rgba(0,255,180,0.25); box-shadow: none; } 50% { border-color: rgba(0,255,180,0.6); box-shadow: 0 0 10px rgba(0,255,180,0.2); } }
     #music-toggle:not(.playing) { animation: music-pulse 2s ease-in-out infinite; }
-    .credit-tag { font-family: 'Share Tech Mono', monospace; font-size: 11px; color: var(--muted); letter-spacing: 1px; text-align: right; }
+    .credit-tag { font-family: 'Share Tech Mono', monospace; font-size: 13px; color: var(--muted); letter-spacing: 1px; text-align: right; }
   </style>
 </head>
 <body>

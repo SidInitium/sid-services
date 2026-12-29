@@ -32,7 +32,7 @@
     #sid-launcher {
       position: fixed; bottom: 22px; right: 22px; z-index: 900;
       display: flex; align-items: center; gap: 8px;
-      font-family: 'Share Tech Mono', monospace; font-size: 13px; letter-spacing: 2px;
+      font-family: 'Share Tech Mono', monospace; font-size: 14px; letter-spacing: 2px;
       padding: 11px 16px; border: 1px solid var(--line); border-radius: 4px;
       background: var(--panel); color: var(--green); cursor: pointer;
       backdrop-filter: blur(6px); transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
@@ -55,7 +55,7 @@
     #sid-head {
       display: flex; align-items: center; justify-content: space-between;
       padding: 10px 14px; border-bottom: 1px solid rgba(224,232,255,0.08);
-      font-family: 'Share Tech Mono', monospace; font-size: 12px; letter-spacing: 2px;
+      font-family: 'Share Tech Mono', monospace; font-size: 14px; letter-spacing: 2px;
       color: var(--green); background: rgba(123,97,255,0.05);
     }
     #sid-close { background: none; border: none; color: rgba(224,232,255,0.6); font-size: 18px; line-height: 1; cursor: pointer; padding: 0 2px; font-family: 'Share Tech Mono', monospace; }
@@ -68,16 +68,16 @@
     .sid-msg { font-size: 14px; line-height: 1.65; max-width: 88%; padding: 9px 12px; border-radius: 4px; white-space: pre-wrap; word-wrap: break-word; }
     .sid-msg.bot { align-self: flex-start; background: rgba(224,232,255,0.05); border-left: 2px solid var(--purple); color: rgba(224,232,255,0.92); }
     .sid-msg.me { align-self: flex-end; background: rgba(0,255,180,0.08); border-right: 2px solid var(--green); color: rgba(224,232,255,0.95); }
-    .sid-msg.note { align-self: stretch; max-width: 100%; background: none; border: 1px solid rgba(224,232,255,0.1); color: rgba(224,232,255,0.82); font-family: 'Share Tech Mono', monospace; font-size: 11px; line-height: 1.6; letter-spacing: 0.3px; text-align: center; }
-    #sid-count { display: none; margin-top: 5px; text-align: right; font-family: 'Share Tech Mono', monospace; font-size: 10px; color: rgba(224,232,255,0.82); }
+    .sid-msg.note { align-self: stretch; max-width: 100%; background: none; border: 1px solid rgba(224,232,255,0.1); color: rgba(224,232,255,0.82); font-family: 'Share Tech Mono', monospace; font-size: 13px; line-height: 1.6; letter-spacing: 0.3px; text-align: center; }
+    #sid-count { display: none; margin-top: 5px; text-align: right; font-family: 'Share Tech Mono', monospace; font-size: 12px; color: rgba(224,232,255,0.82); }
     #sid-count.show { display: block; }
     #sid-count.over { color: #ff7878; }
     #sid-input.over, #sid-input.over:focus { border-color: rgba(255,120,120,0.7); }
     #sid-levels { align-self: stretch; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
-    #sid-levels button { font-family: 'Share Tech Mono', monospace; font-size: 12px; letter-spacing: 0.3px; padding: 7px 12px; border-radius: 4px; cursor: pointer; background: rgba(0,255,180,0.06); border: 1px solid rgba(0,255,180,0.45); color: var(--green); }
+    #sid-levels button { font-family: 'Share Tech Mono', monospace; font-size: 14px; letter-spacing: 0.3px; padding: 7px 12px; border-radius: 4px; cursor: pointer; background: rgba(0,255,180,0.06); border: 1px solid rgba(0,255,180,0.45); color: var(--green); }
     #sid-levels.need button { border-color: rgba(255,120,120,0.8); }
     #sid-levels button:hover, #sid-levels button.on { background: rgba(0,255,180,0.18); }
-    .sid-msg.err { align-self: flex-start; background: rgba(255,90,90,0.08); border-left: 2px solid rgba(255,120,120,0.6); color: rgba(255,190,190,0.95); font-size: 13px; }
+    .sid-msg.err { align-self: flex-start; background: rgba(255,90,90,0.08); border-left: 2px solid rgba(255,120,120,0.6); color: rgba(255,190,190,0.95); font-size: 14px; }
 
     .sid-dots { align-self: flex-start; font-family: 'Share Tech Mono', monospace; color: var(--purple); font-size: 15px; letter-spacing: 3px; padding: 4px 12px; }
     .sid-dots span { animation: sid-blink 1.4s infinite; }
@@ -96,7 +96,7 @@
     #sid-input:focus { border-color: rgba(0,255,180,0.4); }
     #sid-input::placeholder { color: rgba(224,232,255,0.4); }
     #sid-send {
-      font-family: 'Share Tech Mono', monospace; font-size: 13px; letter-spacing: 1px;
+      font-family: 'Share Tech Mono', monospace; font-size: 14px; letter-spacing: 1px;
       padding: 10px 13px; border: 1px solid var(--line); border-radius: 4px;
       background: rgba(0,255,180,0.06); color: var(--green); cursor: pointer; transition: all 0.2s;
     }
@@ -105,16 +105,16 @@
 
     #sid-cta {
       display: block; margin-top: 9px; text-align: center; text-decoration: none;
-      font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 1.5px;
+      font-family: 'Share Tech Mono', monospace; font-size: 13px; letter-spacing: 1.5px;
       color: rgba(224,232,255,0.75); padding: 7px; border: 1px solid rgba(224,232,255,0.09); border-radius: 4px;
       transition: color 0.2s, border-color 0.2s;
     }
     #sid-cta:hover { color: var(--green); border-color: rgba(0,255,180,0.35); }
-    #sid-privacy { margin-top: 8px; text-align: center; font-family: 'Share Tech Mono', monospace; font-size: 9px; letter-spacing: 0.5px; color: rgba(224,232,255,0.35); line-height: 1.5; }
+    #sid-privacy { margin-top: 8px; text-align: center; font-family: 'Share Tech Mono', monospace; font-size: 12px; letter-spacing: 0.5px; color: rgba(224,232,255,0.80); line-height: 1.5; }
 
     @media (max-width: 480px) {
       #sid-panel { bottom: 12px; right: 12px; left: 12px; width: auto; height: 78vh; }
-      #sid-launcher { bottom: 14px; right: 14px; padding: 10px 14px; font-size: 12px; }
+      #sid-launcher { bottom: 14px; right: 14px; padding: 10px 14px; font-size: 14px; }
     }
     /* ═══════════ WIDGET DE CHAT, FIN ═══════════ */
   </style>
